@@ -90,6 +90,7 @@ bool stat_send(int sockfd, const char* buf) {
 			pos+=bytesSent;
 		}
 	}
+	return true;
 }
 
 void stat_close(int sockfd) {

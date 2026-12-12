@@ -249,7 +249,7 @@ void TcpClient::ReceivePacket(Ptr<Socket> socket) {
 	NS_LOG_FUNCTION(this << socket);
 	Ptr<Packet> packet;
 	Address from;
-	while (packet = socket->RecvFrom(from)) {
+	while ((packet = socket->RecvFrom(from))) {
 		m_packetReceived(packet, from);
 
 		NS_LOG_INFO(
