@@ -554,7 +554,10 @@ EdcaTxopN::NotifyAccessGranted (void)
           
           //while (1)
            // {
-              if (!(!m_sleepList.find(m_currentHdr.GetAddr1())->second || m_sleepList.size ()== 0)) // "m_sleepList.size ()== 0" for non-ap stations
+              // Only hold the frame for a known, dozing unicast peer; find () returns end () for group
+              // addresses and for stations missing from m_sleepList, which must not be dereferenced
+              std::map<Mac48Address, bool>::const_iterator sleepIt = m_sleepList.find (m_currentHdr.GetAddr1 ());
+              if (!m_currentHdr.GetAddr1 ().IsGroup () && sleepIt != m_sleepList.end () && sleepIt->second)
               // no sleep 
                 {
             	  return;

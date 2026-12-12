@@ -113,7 +113,7 @@ void TCPFirmwareServer::SendFirmwareBlock(Address from) {
 			buf[i] = i % 256;
 		Write(from, buf, firmwareBlockSize);
 		WriteString(from, "~~~", true);
-		delete buf;
+		delete[] buf;
 	}
 }
 
