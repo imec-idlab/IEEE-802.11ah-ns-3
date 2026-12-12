@@ -1017,7 +1017,7 @@ protected:
 
   TracedCallback<Address> m_retransmission;
 
-private:
+protected:
   TracedValue<TcpStates_t> m_state;         //!< TCP state
 
 };

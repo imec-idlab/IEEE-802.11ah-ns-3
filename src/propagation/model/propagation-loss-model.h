@@ -509,7 +509,7 @@ public:
    * \param referenceDistance reference distance
    * \param referenceLoss reference path loss
    */
-  void SetReference (double referenceDistance, double referenceLoss, double frequency);
+  void SetReference (double referenceDistance, double referenceLoss, double frequency = 900e6);
 
 private:
   /**
