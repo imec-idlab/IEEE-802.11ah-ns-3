@@ -818,7 +818,8 @@ S1gRawCtr::LookupLastTransmission (uint16_t aid)
         }
     }
 
-  NS_ASSERT ("ERROR OCUURS");
+  NS_FATAL_ERROR ("S1gRawCtr::LookupLastTransmission: AID " << aid << " not found");
+  return m_lastTransmissionList.end ();
 }
 
 

@@ -267,7 +267,7 @@ void TcpClient::ReceivePacket(Ptr<Socket> socket) {
 		packet->CopyData(buf, packet->GetSize());
 		for(uint32_t i = 0; i < packet->GetSize(); i++)
 			rxBuffer.push((char)buf[i]);
-		delete buf;
+		delete[] buf;
 
 		OnDataReceived();
 	}
@@ -286,7 +286,7 @@ void TcpClient::Write(char* data, int size) {
 			txBuffer.pop();
 		}
 		Send(block, m_size);
-		delete block;
+		delete[] block;
 	}
 }
 
@@ -316,7 +316,7 @@ void TcpClient::Flush() {
 			txBuffer.pop();
 		}
 		Send(block, size);
-		delete block;
+		delete[] block;
 	}
 }
 
@@ -326,7 +326,7 @@ std::string TcpClient::ReadString(int size) {
 	char* buf = new char[size];
 	int nrOfBytesRead = Read(buf, size);
 	auto msg = std::string(buf,nrOfBytesRead);
-	delete buf;
+	delete[] buf;
 
 	//std::cout << "C: Read string (length: " << std::to_string((int)msg.size()) << ") '" << msg << "' " << std::endl;
 	return msg;

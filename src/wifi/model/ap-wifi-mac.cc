@@ -480,8 +480,25 @@ ApWifiMac::ForwardDown (Ptr<const Packet> packet, Mac48Address from,
   hdr.SetDsNotTo ();
 
   int aid = 0;
-  if (!to.IsBroadcast ())
+  // Group addresses (broadcast and multicast, e.g. IPv6 33:33:xx:xx:xx:xx) have no AID. For unicast,
+  // drop frames to stations that are not associated: the AID search below never terminates for a
+  // MAC address that is not in m_AidToMacAddr (it keeps dereferencing find () == end ()).
+  if (!to.IsGroup ())
   {
+	  bool known = false;
+	  for (std::map<uint16_t, Mac48Address>::const_iterator it = m_AidToMacAddr.begin (); it != m_AidToMacAddr.end (); ++it)
+	    {
+	      if (it->second == to)
+	        {
+	          known = true;
+	          break;
+	        }
+	    }
+	  if (!known)
+	    {
+	      NS_LOG_DEBUG ("AP drops downlink to non-associated " << to);
+	      return;
+	    }
 	  /*for (auto it=m_AidToMacAddr.begin(); it != m_AidToMacAddr.end(); ++it){
 		  if (m_AidToMacAddr.find(aid)->second == to)
 			  break;
